@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Altitude Pricing | Flight revenue workbench</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #071522; color: #e6f0f7; }
+      body { margin: 0; background: radial-gradient(circle at 80% 0%, #0c4a6e, transparent 35%), #071522; }
+      main { max-width: 1060px; margin: auto; padding: 50px 24px 64px; }
+      .eyebrow { color: #38bdf8; letter-spacing: .13em; font-size: .75rem; font-weight: 700; text-transform: uppercase; }
+      h1 { font-size: clamp(2rem, 6vw, 4.4rem); line-height: .98; max-width: 760px; margin: 14px 0; }
+      p { color: #a8c4d8; line-height: 1.6; max-width: 690px; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 36px 0; }
+      .card { border: 1px solid #23516b; background: #0a2030cc; border-radius: 15px; padding: 20px; }
+      .label { color: #8eb3c9; font-size: .85rem; } .value { font-size: 1.7rem; margin-top: 7px; font-weight: 700; }
+      .panel { padding: 25px; border-radius: 15px; background: #0a2030; border: 1px solid #23516b; }
+      table { width: 100%; border-collapse: collapse; margin-top: 13px; } td { padding: 12px 4px; border-bottom: 1px solid #1d465f; }
+      td:last-child { text-align: right; font-weight: 700; color: #7dd3fc; }
+      .note { font-size: .85rem; margin-top: 30px; }
+      @media(max-width: 650px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="eyebrow">Synthetic offline pricing simulation</div>
+      <h1>Price each seat with capacity-aware confidence.</h1>
+      <p>Altitude Pricing estimates demand from price, booking horizon, route demand, seasonality, and competitor context. Every recommendation is constrained by a hard price floor, ceiling, remaining seats, and a monotonic booking curve.</p>
+      <section class="grid">
+        <article class="card"><div class="label">Forecast MAE</div><div class="value">1.53 bookings</div></article>
+        <article class="card"><div class="label">Static policy revenue</div><div class="value">$167.9k</div></article>
+        <article class="card"><div class="label">Dynamic policy revenue</div><div class="value">$326.3k</div></article>
+      </section>
+      <section class="panel">
+        <div class="eyebrow">PHX–LAX · 76 seats available</div>
+        <h2>Booking curve</h2>
+        <table><tbody>
+          <tr><td>45 days to departure</td><td>$330</td></tr>
+          <tr><td>14 days to departure</td><td>$330</td></tr>
+          <tr><td>7 days to departure</td><td>$330</td></tr>
+          <tr><td>1 day to departure</td><td>$330</td></tr>
+        </tbody></table>
+      </section>
+      <p class="note">All figures are deterministic outputs on a small synthetic fixture. They are useful for engineering validation only, not forecasts of airline revenue or operational advice.</p>
+    </main>
+  </body>
+</html>
