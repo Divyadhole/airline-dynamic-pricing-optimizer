@@ -12,6 +12,7 @@ from .config import PricingConfig
 from .data import generate_bookings, validate_bookings
 from .forecast import chronological_split, evaluate_forecast, fit_forecaster
 from .optimizer import monotonic_price_curve, validate_monotonic_curve
+from .reporting import write_charts
 from .simulator import simulate_policy
 
 
@@ -40,10 +41,10 @@ def run_training(output_dir: str | Path, config: PricingConfig = PricingConfig()
     }
     (report_dir / "metrics.json").write_text(json.dumps(summary, indent=2) + "\n")
     pd.DataFrame(curve).to_csv(report_dir / "example_price_curve.csv", index=False)
+    write_charts(summary, report_dir)
     return summary
 
 
 def load_model(path: str | Path) -> tuple[object, PricingConfig]:
     payload = joblib.load(path)
     return payload["artifact"], payload["config"]
-

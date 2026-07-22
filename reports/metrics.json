@@ -12,11 +12,11 @@
     "test_rows": 1575.0
   },
   "policy": {
-    "static_revenue": 1282915.56,
-    "dynamic_revenue": 2970480.95,
-    "revenue_lift_pct": 131.541,
-    "static_load_factor": 83.117,
-    "dynamic_load_factor": 76.217,
+    "static_revenue": 167860.26,
+    "dynamic_revenue": 326264.65,
+    "revenue_lift_pct": 94.367,
+    "static_load_factor": 10.875,
+    "dynamic_load_factor": 8.521,
     "flights": 35.0
   },
   "monotonic_curve": [
