@@ -1,0 +1,52 @@
+{
+  "dataset": {
+    "rows": 7020,
+    "flights": 156,
+    "seed": 20260722
+  },
+  "forecast": {
+    "mae": 1.532818581534664,
+    "rmse": 1.9485439620114557,
+    "naive_mae": 1.756194324194324,
+    "naive_rmse": 2.1445749535647334,
+    "test_rows": 1575.0
+  },
+  "policy": {
+    "static_revenue": 1282915.56,
+    "dynamic_revenue": 2970480.95,
+    "revenue_lift_pct": 131.541,
+    "static_load_factor": 83.117,
+    "dynamic_load_factor": 76.217,
+    "flights": 35.0
+  },
+  "monotonic_curve": [
+    {
+      "days_to_departure": 45.0,
+      "price": 330.0
+    },
+    {
+      "days_to_departure": 30.0,
+      "price": 330.0
+    },
+    {
+      "days_to_departure": 21.0,
+      "price": 330.0
+    },
+    {
+      "days_to_departure": 14.0,
+      "price": 330.0
+    },
+    {
+      "days_to_departure": 7.0,
+      "price": 330.0
+    },
+    {
+      "days_to_departure": 3.0,
+      "price": 330.0
+    },
+    {
+      "days_to_departure": 1.0,
+      "price": 330.0
+    }
+  ]
+}

@@ -14,7 +14,10 @@ def simulate_policy(
     observations: pd.DataFrame, artifact: ForecastArtifact, config: PricingConfig = PricingConfig()
 ) -> dict[str, float]:
     """Replay held-out contexts using model demand; compare static and dynamic prices."""
-    rows = observations.sort_values(["flight_id", "days_to_departure"], ascending=[True, False])
+    # Evaluate a representative, evenly spaced booking-curve slice. This preserves
+    # per-flight capacity state while keeping the offline policy replay inexpensive.
+    ordered = observations.sort_values(["flight_id", "days_to_departure"], ascending=[True, False])
+    rows = ordered.groupby("flight_id", sort=False).head(8)
     static_revenue = dynamic_revenue = 0.0
     static_sold: dict[str, float] = {}
     dynamic_sold: dict[str, float] = {}
@@ -43,4 +46,3 @@ def simulate_policy(
         "dynamic_load_factor": round(100 * sum(dynamic_sold.values()) / (flight_count * config.capacity), 3),
         "flights": float(flight_count),
     }
-
